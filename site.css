@@ -288,3 +288,64 @@ body::after,dialog::after{inset:0;background:url(img-trama-xadrez.png) 0 0/240px
 .pns .cps.oito:not([hidden]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));overflow:visible}
 @media(max-width:1100px){.pf.oito{grid-template-columns:1fr 1fr}}
 @media(max-width:800px){.pns #p-identidade .cpa{flex:1 1 0}.parc{text-align:left}.pf.oito{grid-template-columns:1fr 1fr;gap:26px 12px}.pf.oito>*{grid-column:auto!important}.pf.oito .pj h2{font-size:18px}.pf.oito .lg svg{display:none}.pns .cps.oito:not([hidden]){grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,minmax(0,1fr))}.els.ig{grid-template-columns:1fr}}
+
+/* ==== celular calmo: nada se mexe sozinho e cada tela mostra uma coisa só ==== */
+@media(max-width:800px){
+body::before{animation:none;display:none}
+.sod,.fx{display:none}
+/* home: o caderno vira páginas soltas, sem rolagem presa */
+.solto{height:auto!important}
+.solto .palco{padding:84px 0 28px}
+.solto .pg{height:auto;margin-bottom:22px}
+.solto .pg .fc{position:relative;inset:auto;height:auto;min-height:0;overflow:hidden}
+.solto .pg .fc>.in{position:relative;inset:auto;height:auto;padding:30px 20px 32px}
+.solto .fc::before{display:none}
+.solto .pg .capa{height:calc(300px + 96vw)}
+.solto .capa .ba{padding-top:41vw;justify-content:flex-start;gap:16px}
+.solto .pg .capa>.in,.solto .pg .fim>.in{position:absolute;inset:26px 20px 22px;padding:0}
+.solto .pg .fim{height:420px}
+.solto .idx li a{padding:9px 0 11px}
+.solto .idx b{font-size:33px}
+.solto .idx b .it{font-size:1.2em}
+.solto .pcs .in{display:block}
+.solto .pcs .hd{gap:14px}
+.solto .p2 h2{font-size:34px}
+.solto .esp,.solto .sb{display:none}
+.solto .p2{display:block}
+.solto .p2 .foto{margin:34px 0 0;width:72%}
+.solto .abas,.solto .pns .cps:not(#p-identidade){display:none!important}
+.solto .pns,.solto .pns #p-identidade{position:static;height:auto;overflow:visible}
+.solto .pns #p-identidade{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:none;gap:8px;margin-top:22px}
+.solto .pns #p-identidade .cpa{height:118px}
+.solto .pns #p-identidade .cpa b{font-size:19px;left:14px;bottom:12px}
+/* depoimentos: um por vez, passa pro lado */
+.dpo .w{padding-top:56px;padding-bottom:56px}
+.mural{display:flex;gap:12px;margin:26px calc(var(--g)*-1) 0;padding:20px var(--g) 18px;overflow:auto hidden;scroll-snap-type:x mandatory;scroll-padding:0 var(--g);scrollbar-width:none;align-items:stretch}
+.bi,.bi:nth-child(even){flex:0 0 82%;width:auto;rotate:none;scroll-snap-align:start;margin:0;display:flex;flex-direction:column;justify-content:space-between;box-shadow:none}
+/* serviços: pasta fechada, só nome, frase e botão */
+.pasta{margin-bottom:14px}
+.fol{display:none}
+.cp .tx{padding-bottom:0}
+.cp .tx p{margin:14px 0 18px}
+.frz{padding-bottom:34px}
+/* portfólio: duas por linha, uma imagem por marca */
+.pf.n2,.pf.n3,.pf{grid-template-columns:1fr 1fr;gap:24px 12px}
+.pf>*{grid-column:auto!important}
+.pf .pj h2{font-size:17px}
+.pf .lg svg{display:none}
+.pf .qd>img:nth-of-type(n+2){display:none}
+/* página de projeto e de serviço: galerias passam pro lado */
+.mock .w,.prc ol,.prc.tres ol,.tps,.tps.n4,.els,.els.ig{display:flex;gap:10px;overflow:auto hidden;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-padding:0 var(--g)}
+.mock .w{padding-left:var(--g);padding-right:var(--g)}
+.prc ol,.tps,.els{margin-left:calc(var(--g)*-1);margin-right:calc(var(--g)*-1);padding-left:var(--g);padding-right:var(--g)}
+.mock figure,.prc li{flex:0 0 84%;scroll-snap-align:start}
+.mock figure{aspect-ratio:4/3}
+.tps>*,.els>*{flex:0 0 76%;scroll-snap-align:start}
+.mural::-webkit-scrollbar,.mock .w::-webkit-scrollbar,.prc ol::-webkit-scrollbar,.tps::-webkit-scrollbar,.els::-webkit-scrollbar{display:none}
+.pjt dl>div:nth-child(2){display:none}
+/* rodapé enxuto: as páginas já estão no menu */
+.fr>div:nth-child(2){display:none}
+.fr{display:block}
+.fr>div:last-child{margin-top:34px}
+.fr>div:last-child ul{display:grid;grid-template-columns:auto auto;justify-content:start;gap:0 34px}
+}
